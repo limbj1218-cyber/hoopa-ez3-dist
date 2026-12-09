@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사용법 — 후파의 이지워커3</title>
+<style>
+
+  :root{
+    --bg:#faf9ff; --card:#fff; --ink:#1f1a2e; --muted:#6b6382;
+    --line:#e7e2f5; --brand:#10876b; --brand-soft:#e8f7f1;
+    --warn-bg:#fff7ed; --warn-line:#fdba74; --warn-ink:#9a3412;
+    --code-bg:#1e1b2e; --code-ink:#e9e4ff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141220; --card:#1d1a2b; --ink:#ece9f5; --muted:#a49bbd;
+           --line:#2e2942; --brand:#2bbd95; --brand-soft:#17302a;
+           --warn-bg:#2b1d10; --warn-line:#a1560f; --warn-ink:#fcd9a8; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;
+    line-height:1.75;-webkit-text-size-adjust:100%}
+  .wrap{max-width:800px;margin:0 auto;padding:32px 20px 80px}
+  header{background:linear-gradient(135deg,#a17ff8,#8347ef);color:#fff;
+    border-radius:16px;padding:34px 28px;margin-bottom:28px}
+  header h1{margin:0 0 8px;font-size:27px;letter-spacing:-.4px}
+  header p{margin:0;opacity:.92;font-size:15px}
+  .manual-link{margin:14px 0 0}
+    .manual-link a{color:#fff;text-decoration:underline;font-weight:600;font-size:14px}
+    .ver{display:inline-block;margin-top:14px;background:rgba(255,255,255,.2);
+    padding:3px 12px;border-radius:999px;font-size:13px;font-weight:600}
+  h2{font-size:20px;margin:40px 0 14px;padding-top:22px;border-top:1px solid var(--line)}
+  h2:first-of-type{border-top:0;padding-top:0;margin-top:8px}
+  h3{font-size:16px;margin:24px 0 8px}
+  p,li{font-size:15px}
+  ol{padding-left:22px} ol li{margin:10px 0}
+  .steps li::marker{color:var(--brand);font-weight:700}
+  .cmd{position:relative;background:var(--code-bg);color:var(--code-ink);
+    border-radius:12px;padding:16px 16px;margin:14px 0;overflow-x:auto}
+  .cmd code{font-family:ui-monospace,Consolas,"Courier New",monospace;
+    font-size:13px;white-space:pre;display:block;line-height:1.6}
+  .copy{position:absolute;top:10px;right:10px;background:var(--brand);color:#fff;
+    border:0;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;
+    cursor:pointer;font-family:inherit}
+  .copy:hover{opacity:.88}
+  .copy.done{background:#16a34a}
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);
+    border-radius:12px;padding:16px 18px;margin:18px 0;font-size:14.5px}
+  .note{background:var(--brand-soft);border-left:4px solid var(--brand);
+    border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  code.inline{background:var(--brand-soft);padding:2px 7px;border-radius:5px;
+    font-size:13.5px;font-family:ui-monospace,Consolas,monospace}
+  details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0;background:var(--card)}
+  summary{cursor:pointer;font-weight:700;font-size:15px}
+  footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:13px}
+  a{color:var(--brand)}
+
+  /* --- 설치 화면 그림 --- */
+  .figure{margin:18px 0 6px;border:1px solid var(--line);border-radius:14px;
+    background:var(--card);padding:16px 16px 12px;overflow-x:auto}
+  .figure svg{display:block;width:100%;min-width:560px;height:auto}
+  .figure-cap{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center}
+  .s-panel{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+  .s-search{fill:var(--brand-soft);stroke:var(--line);stroke-width:1}
+  .s-icon-line{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round}
+  .s-typed{fill:var(--ink);font-size:13px;font-family:inherit}
+  .s-label{fill:var(--muted);font-size:11px;font-weight:700;font-family:inherit}
+  .s-row-active{fill:var(--brand-soft);stroke:var(--brand);stroke-width:1.5}
+  .s-ps{fill:#2b6cb0}
+  .s-ps-dim{fill:#2b6cb0;opacity:.45}
+  .s-ps-glyph{fill:#fff;font-size:13px;font-weight:700;font-family:ui-monospace,Consolas,monospace}
+  .s-title{fill:var(--ink);font-size:13.5px;font-weight:700;font-family:inherit}
+  .s-sub{fill:var(--muted);font-size:11.5px;font-family:inherit}
+  .s-dim{fill:var(--muted);font-size:12px;font-family:inherit}
+  .s-menu{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+  .s-menu-hit{fill:var(--brand)}
+  .s-menu-hit-text{fill:#fff;font-size:13px;font-weight:700;font-family:inherit}
+  .s-menu-text{fill:var(--ink);font-size:13px;font-family:inherit}
+  .s-shield{fill:#fff}
+  .s-arrow{fill:none;stroke:#ea580c;stroke-width:2.4;stroke-linecap:round}
+  .s-arrow-head{fill:#ea580c}
+  .s-callout{fill:#ea580c;font-size:13px;font-weight:700;font-family:inherit}
+  .tm-line{stroke:var(--line);stroke-width:1}
+  .tg-icon{fill:#8347ef}
+  .tg-glyph{fill:#fff;font-size:22px;font-weight:700;font-family:inherit}
+  .tg-cap{fill:var(--muted);font-size:11.5px;font-weight:700;font-family:inherit}
+  .tg-off{fill:#c9c4d8}
+  .tg-on{fill:#1a73e8}
+  .tg-knob{fill:#fff}
+  .tg-ok{fill:#16a34a;font-size:13px;font-weight:700;font-family:inherit}
+  .tg-ring{fill:none;stroke:#ec4899;stroke-width:4}
+  .tg-btn{fill:none;stroke:#c7d2e8;stroke-width:1.5}
+  .tg-btn-text{fill:#1a73e8;font-size:13px;font-family:inherit}
+  .tg-reload{fill:none;stroke:#5f6368;stroke-width:2;stroke-linecap:round}
+  .tm-hint{fill:var(--muted);font-size:11px;font-family:inherit}
+  .dl{display:inline-block;background:var(--brand);color:#fff !important;text-decoration:none;
+    padding:12px 22px;border-radius:10px;font-weight:700;font-size:15px}
+  .dl:hover{opacity:.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>후파의 이지워커3</h1>
+  <p>사용법 · 오토워커 스킬을 내 컴퓨터에 연결해서 영상 만들기</p>
+  <span class="ver">현재 버전 1.0.0</span>
+</header>
+
+<div class="note">
+  <strong>이 확장이 하는 일</strong><br>
+  오토워커에서 받은 스킬은 홈페이지가 아니라 <strong>내 컴퓨터의 AI 에이전트(Claude Code)</strong> 에서 돌아갑니다.
+  그 연결 준비를 대신해 줍니다. 폴더 만들기, 프로그램 설치, 스킬 등록까지 클릭 몇 번으로 끝납니다.
+</div>
+
+<h2>원래 해야 하는 일 vs 이지워커3</h2>
+
+<ol class="steps">
+  <li><strong>작업 폴더를 정한다</strong> → 확장이 만들어 줍니다</li>
+  <li><strong>Node.js 를 설치한다</strong> → 배치 파일이 알아서 합니다</li>
+  <li><strong>Claude Code 를 설치한다</strong> → 배치 파일이 알아서 합니다</li>
+  <li><strong>연결 문구를 복사해 에이전트에 붙여넣는다</strong> → 확장이 설정을 직접 써 줍니다. 붙여넣을 것이 없습니다</li>
+  <li><strong>승인 창 두 개를 누른다</strong> → 미리 승인해 둡니다</li>
+</ol>
+
+<p>직접 하실 일은 <strong>Anthropic 로그인 한 번</strong>뿐입니다.</p>
+
+<h2>설치하기</h2>
+
+<div style="margin:16px 0">
+  <a class="dl" href="hoopa-ez3-install.zip" download>설치 파일 내려받기 (.zip)</a>
+</div>
+
+<ol class="steps">
+  <li>내려받은 zip 의 <strong>압축을 풉니다.</strong> (압축 안에서 바로 실행하면 설치되지 않습니다)</li>
+  <li>안에 있는 <code class="inline">설치하기.bat</code> 을 <strong>두 번 클릭</strong>합니다.</li>
+  <li>검은 창이 알아서 설치합니다. <strong>설정 완료</strong> 가 나오면 <strong>크롬을 다시 켭니다.</strong></li>
+  <li>확장 카드 오른쪽 아래의 <strong>토글 스위치를 켭니다.</strong> 이걸 빠뜨리면 작동하지 않습니다.</li>
+</ol>
+
+<div class="warn">
+  설치 중 <strong>크롬이 자동으로 종료됩니다.</strong> 저장하지 않은 작업이 있다면 먼저 정리해 주세요.
+</div>
+
+<div class="note">
+  보안 경고 창, 관리자 권한, 프로필 선택, 설치가 안 될 때의 해결법 등
+  <strong>자세한 설명은 <a href="./">설치 안내</a></strong> 를 보세요.
+</div>
+
+<h2>시작하기 전에</h2>
+
+<ol class="steps">
+  <li>오토워커에 <strong>로그인</strong>되어 있고, <strong>스킬을 하나 이상 보유</strong>하고 있어야 합니다.</li>
+  <li>윈도우 10 / 11 기준입니다.</li>
+</ol>
+
+<h2>패널 여는 법</h2>
+
+<p>
+  <a href="https://skills.autoworkers.ai/" target="_blank" rel="noopener">skills.autoworkers.ai</a> 에 들어가
+  화면을 한 번 클릭하면 오른쪽에 패널이 저절로 열립니다.
+  안 열리면 크롬 오른쪽 위 <strong>퍼즐 조각 아이콘 → 후파의 이지워커3</strong> 를 누르세요.
+</p>
+
+<div class="note">
+  패널은 <strong>오토워커 사이트에서만</strong> 열립니다. 다른 사이트에서는 아이콘을 눌러도 반응하지 않습니다.
+</div>
+
+<h2>1단계 · 작업 폴더 만들기</h2>
+
+<p>스킬이 만들어 낸 영상·대본·썸네일이 모일 폴더입니다.</p>
+
+<ol class="steps">
+  <li><strong>폴더 이름</strong>을 적습니다. (기본값 <code class="inline">오토워커</code>)</li>
+  <li>바로 아래 <strong>미리보기</strong>에서 어떻게 생길지 확인합니다.</li>
+  <li><strong>📁 폴더 고르고 만들기</strong> 를 누르고, 바탕화면이나 문서처럼 <strong>찾기 쉬운 곳</strong>을 고릅니다.</li>
+</ol>
+
+<div class="cmd"><code>바탕화면 \ 오토워커
+  ├ 오토워커 시작하기.bat   ← 두 번 클릭할 파일
+  ├ setup.ps1            설치·연결을 맡는 파일
+  ├ 읽어보세요.txt        간단 설명
+  └ ( 스킬이 만든 결과물이 여기 쌓입니다 )</code></div>
+
+<div class="warn">
+  고른 폴더 <strong>안에</strong> 새 폴더가 하나 생깁니다. 고른 폴더 자체가 바뀌지는 않습니다.
+  예를 들어 바탕화면을 고르면 <code class="inline">바탕화면\오토워커</code> 가 만들어집니다.
+</div>
+
+<h2>2단계 · 스킬 연결하기</h2>
+
+<p>
+  <strong>🔑 발급받고 연결하기</strong> 를 누르면 오토워커에서 연결 문구를 새로 발급받아
+  확장이 그대로 이어받습니다. 중간에 <strong>확인 창이 뜨면 「확인」만</strong> 눌러 주세요.
+</p>
+
+<div class="note">
+  <strong>왜 새로 발급받나요?</strong><br>
+  연결 문구는 <strong>발급받는 그 순간에만</strong> 화면에 나타나고 평소에는 어디에도 남아 있지 않습니다.
+  그래서 가져오려면 새로 발급받는 수밖에 없습니다.
+</div>
+
+<div class="warn">
+  새로 발급받으면 <strong>전에 쓰던 연결은 끊어집니다.</strong>
+  다른 컴퓨터에서 쓰는 중이었다면 그 컴퓨터에서도 다시 연결해야 합니다.
+</div>
+
+<h2>3단계 · 오토워커 시작하기.bat 실행</h2>
+
+<p>1단계에서 만든 폴더를 열고 <strong>오토워커 시작하기.bat</strong> 을 두 번 클릭합니다.</p>
+
+<div class="cmd"><code>[1/3] Node.js       확인 / 없으면 자동 설치
+[2/3] Claude Code   확인 / 없으면 자동 설치
+[3/3] 오토워커 스킬 등록 + 폴더 신뢰 완료
+
+      Claude Code 를 엽니다.</code></div>
+
+<ol class="steps">
+  <li>처음이라면 <strong>Anthropic 로그인</strong> 화면이 한 번 나옵니다. 안내대로 로그인하세요.</li>
+  <li>로그인이 끝나면 <strong>오토워커 스킬 목록</strong>이 자동으로 뜹니다.</li>
+  <li>다 쓰고 Claude Code 를 나오면 <strong>검은 창은 저절로 닫힙니다.</strong></li>
+</ol>
+
+<div class="note">
+  Node.js 와 Claude Code 설치는 처음 한 번만 하며, 회선에 따라 <strong>몇 분</strong> 걸릴 수 있습니다.
+  창이 멈춘 것처럼 보여도 닫지 말고 기다려 주세요.
+</div>
+
+<h2>4단계 · Claude 앱에서 영상 만들기</h2>
+
+<p>검은 창이 불편하면 <strong>Claude 앱</strong>에서 똑같이 쓸 수 있습니다. 3단계에서 연결한 스킬이 그대로 붙어 있습니다.</p>
+
+<ol class="steps">
+  <li>패널의 <strong>🖥 Claude 앱 실행</strong> 을 누릅니다.
+    크롬이 <em>“Claude 앱을 여시겠습니까?”</em> 라고 물으면 <strong>열기</strong> 를 누르세요.
+    <strong>항상 허용</strong>에 체크하면 다음부터는 묻지 않습니다.</li>
+  <li>Claude 앱의 <strong>Code</strong> 에서 <strong>1단계에서 만든 폴더</strong>를 선택합니다.</li>
+  <li>아래 문구로 스킬이 붙었는지 확인합니다.</li>
+  <li>스킬 목록이 나오면 <strong>바로 영상 제작을 시작</strong>하면 됩니다.</li>
+</ol>
+
+<div class="cmd"><code>오토워커 스킬 보여줘</code></div>
+
+<h2>다음부터는</h2>
+
+<p>
+  설정은 처음 한 번뿐입니다. 이후에는 폴더의 <strong>오토워커 시작하기.bat</strong> 을 두 번 클릭하거나,
+  Claude 앱에서 그 폴더를 열면 바로 작업을 이어갈 수 있습니다.
+</p>
+
+<h2>문제가 생기면</h2>
+
+<details>
+  <summary>패널이 안 열려요</summary>
+  <p>
+    오토워커 사이트에서만 열립니다. 주소가 <code class="inline">skills.autoworkers.ai</code> 인지 확인하고,
+    화면을 한 번 클릭해 보세요. 그래도 안 되면 <strong>F5</strong> 로 새로고침한 뒤 다시 시도하세요.
+  </p>
+</details>
+
+<details>
+  <summary>“연결 정보를 찾지 못했습니다” 라고 나와요</summary>
+  <p>
+    오토워커 탭이 열려 있는지 확인하세요. 패널의 <strong>스킬 연결 페이지 열기</strong> 를 누른 뒤
+    다시 <strong>발급받고 연결하기</strong> 를 눌러 주세요. 확인 창이 뜨면 반드시 <strong>확인</strong>을 눌러야 합니다.
+  </p>
+</details>
+
+<details>
+  <summary>Claude 앱 실행 팝업이 안 떠요</summary>
+  <p>
+    버튼 옆에 생기는 <strong>안 뜨면 여기</strong> 를 눌러 보세요.
+    그래도 안 되면 Claude 앱이 설치되지 않은 것입니다 —
+    <a href="https://claude.ai/download" target="_blank" rel="noopener">claude.ai/download</a> 에서 받으세요.
+  </p>
+</details>
+
+<details>
+  <summary>“설치에 실패했습니다” 가 나와요</summary>
+  <p>
+    검은 창을 닫고 <strong>오토워커 시작하기.bat 을 한 번 더</strong> 실행해 보세요.
+    설치 직후에는 컴퓨터가 새 프로그램을 아직 인식하지 못해 한 번 더 실행하면 되는 경우가 많습니다.
+    계속 실패하면 <a href="https://nodejs.org" target="_blank" rel="noopener">nodejs.org</a> 에서
+    LTS 버전을 직접 설치한 뒤 다시 실행하세요.
+  </p>
+</details>
+
+<details>
+  <summary>다른 컴퓨터에서도 쓰고 싶어요</summary>
+  <p>
+    그 컴퓨터에서 확장을 설치하고 1~3단계를 다시 하면 됩니다.
+    다만 <strong>연결은 한 곳에서만 유효</strong>합니다. 새로 발급받는 순간 이전 컴퓨터의 연결은 끊어집니다.
+  </p>
+</details>
+
+<details>
+  <summary>연결 토큰이 새어 나간 것 같아요</summary>
+  <p>
+    오토워커 <strong>스킬 연결</strong> 페이지에서 <strong>연결 문구 다시 만들기</strong> 를 누르면
+    이전 토큰은 즉시 무효가 됩니다. 그다음 패널의 2단계를 다시 누르면 됩니다.
+  </p>
+</details>
+
+<h2>폴더 안 파일 설명</h2>
+
+<ol class="steps">
+  <li><strong>오토워커 시작하기.bat</strong> — 두 번 클릭하는 실행 파일</li>
+  <li><strong>setup.ps1</strong> — 설치와 연결을 실제로 처리하는 파일. 직접 열 필요 없습니다</li>
+  <li><strong>읽어보세요.txt</strong> — 이 폴더에 대한 간단 설명</li>
+  <li><strong>.claude\settings.local.json</strong> — 이 폴더 안에서의 작업 권한. 다른 폴더에는 영향이 없습니다</li>
+</ol>
+
+<div class="warn">
+  <strong>연결정보.json 이 보이다 사라졌다면 정상입니다.</strong>
+  계정 토큰이 들어 있는 임시 파일이라, 첫 실행 때 쓰이고 바로 지워집니다.
+</div>
+
+<footer>
+  후파의 이지워커3 · <a href="./">설치 안내</a> ·
+  <a href="https://skills.autoworkers.ai/" target="_blank" rel="noopener">오토워커 바로가기</a>
+</footer>
+
+</div>
+
+</body>
+</html>
