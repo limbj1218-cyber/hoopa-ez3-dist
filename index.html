@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>설치 안내 — 후파의 이지워커3</title>
+<style>
+  :root{
+    --bg:#faf9ff; --card:#fff; --ink:#1f1a2e; --muted:#6b6382;
+    --line:#e7e2f5; --brand:#7c3aed; --brand-soft:#f3f0ff;
+    --warn-bg:#fff7ed; --warn-line:#fdba74; --warn-ink:#9a3412;
+    --code-bg:#1e1b2e; --code-ink:#e9e4ff;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141220; --card:#1d1a2b; --ink:#ece9f5; --muted:#a49bbd;
+           --line:#2e2942; --brand:#a78bfa; --brand-soft:#241f38;
+           --warn-bg:#2b1d10; --warn-line:#a1560f; --warn-ink:#fcd9a8; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic",sans-serif;
+    line-height:1.75;-webkit-text-size-adjust:100%}
+  .wrap{max-width:800px;margin:0 auto;padding:32px 20px 80px}
+  header{background:linear-gradient(135deg,#a17ff8,#8347ef);color:#fff;
+    border-radius:16px;padding:34px 28px;margin-bottom:28px}
+  header h1{margin:0 0 8px;font-size:27px;letter-spacing:-.4px}
+  header p{margin:0;opacity:.92;font-size:15px}
+  .ver{display:inline-block;margin-top:14px;background:rgba(255,255,255,.2);
+    padding:3px 12px;border-radius:999px;font-size:13px;font-weight:600}
+  h2{font-size:20px;margin:40px 0 14px;padding-top:22px;border-top:1px solid var(--line)}
+  h2:first-of-type{border-top:0;padding-top:0;margin-top:8px}
+  h3{font-size:16px;margin:24px 0 8px}
+  p,li{font-size:15px}
+  ol{padding-left:22px} ol li{margin:10px 0}
+  .steps li::marker{color:var(--brand);font-weight:700}
+  .cmd{position:relative;background:var(--code-bg);color:var(--code-ink);
+    border-radius:12px;padding:16px 16px;margin:14px 0;overflow-x:auto}
+  .cmd code{font-family:ui-monospace,Consolas,"Courier New",monospace;
+    font-size:13px;white-space:pre;display:block;line-height:1.6}
+  .copy{position:absolute;top:10px;right:10px;background:var(--brand);color:#fff;
+    border:0;border-radius:8px;padding:6px 14px;font-size:12px;font-weight:700;
+    cursor:pointer;font-family:inherit}
+  .copy:hover{opacity:.88}
+  .copy.done{background:#16a34a}
+  .warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink);
+    border-radius:12px;padding:16px 18px;margin:18px 0;font-size:14.5px}
+  .note{background:var(--brand-soft);border-left:4px solid var(--brand);
+    border-radius:10px;padding:14px 18px;margin:18px 0;font-size:14.5px}
+  code.inline{background:var(--brand-soft);padding:2px 7px;border-radius:5px;
+    font-size:13.5px;font-family:ui-monospace,Consolas,monospace}
+  details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0;background:var(--card)}
+  summary{cursor:pointer;font-weight:700;font-size:15px}
+  footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:13px}
+  a{color:var(--brand)}
+
+  /* --- 설치 화면 그림 --- */
+  .figure{margin:18px 0 6px;border:1px solid var(--line);border-radius:14px;
+    background:var(--card);padding:16px 16px 12px;overflow-x:auto}
+  .figure svg{display:block;width:100%;min-width:560px;height:auto}
+  .figure-cap{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center}
+  .s-panel{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+  .s-search{fill:var(--brand-soft);stroke:var(--line);stroke-width:1}
+  .s-icon-line{fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round}
+  .s-typed{fill:var(--ink);font-size:13px;font-family:inherit}
+  .s-label{fill:var(--muted);font-size:11px;font-weight:700;font-family:inherit}
+  .s-row-active{fill:var(--brand-soft);stroke:var(--brand);stroke-width:1.5}
+  .s-ps{fill:#2b6cb0}
+  .s-ps-dim{fill:#2b6cb0;opacity:.45}
+  .s-ps-glyph{fill:#fff;font-size:13px;font-weight:700;font-family:ui-monospace,Consolas,monospace}
+  .s-title{fill:var(--ink);font-size:13.5px;font-weight:700;font-family:inherit}
+  .s-sub{fill:var(--muted);font-size:11.5px;font-family:inherit}
+  .s-dim{fill:var(--muted);font-size:12px;font-family:inherit}
+  .s-menu{fill:var(--card);stroke:var(--line);stroke-width:1.5}
+  .s-menu-hit{fill:var(--brand)}
+  .s-menu-hit-text{fill:#fff;font-size:13px;font-weight:700;font-family:inherit}
+  .s-menu-text{fill:var(--ink);font-size:13px;font-family:inherit}
+  .s-shield{fill:#fff}
+  .s-arrow{fill:none;stroke:#ea580c;stroke-width:2.4;stroke-linecap:round}
+  .s-arrow-head{fill:#ea580c}
+  .s-callout{fill:#ea580c;font-size:13px;font-weight:700;font-family:inherit}
+  .tm-line{stroke:var(--line);stroke-width:1}
+  .tg-icon{fill:#8347ef}
+  .tg-glyph{fill:#fff;font-size:22px;font-weight:700;font-family:inherit}
+  .tg-cap{fill:var(--muted);font-size:11.5px;font-weight:700;font-family:inherit}
+  .tg-off{fill:#c9c4d8}
+  .tg-on{fill:#1a73e8}
+  .tg-knob{fill:#fff}
+  .tg-ok{fill:#16a34a;font-size:13px;font-weight:700;font-family:inherit}
+  .tg-ring{fill:none;stroke:#ec4899;stroke-width:4}
+  .tg-btn{fill:none;stroke:#c7d2e8;stroke-width:1.5}
+  .tg-btn-text{fill:#1a73e8;font-size:13px;font-family:inherit}
+  .tg-reload{fill:none;stroke:#5f6368;stroke-width:2;stroke-linecap:round}
+  .tm-hint{fill:var(--muted);font-size:11px;font-family:inherit}
+  .dl{display:inline-block;background:var(--brand);color:#fff !important;text-decoration:none;
+    padding:12px 22px;border-radius:10px;font-weight:700;font-size:15px}
+  .dl:hover{opacity:.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>후파의 이지워커3</h1>
+  <p>설치 안내 · 한 번만 설정하면 이후 업데이트는 자동입니다</p>
+  <span class="ver">현재 버전 1.0.0</span>
+</header>
+
+<div class="note">
+  <strong>이 방식의 장점</strong><br>
+  설치는 처음 한 번만 하시면 됩니다. 이후 프로그램이 개선되거나 오류가 수정되면
+  <strong>사용자가 아무것도 하지 않아도 자동으로 최신 버전이 적용</strong>됩니다.
+</div>
+
+<h2>Windows 설치 &mdash; 간편 방법 (권장)</h2>
+
+<p>
+  아래 파일을 내려받아 압축을 풀고, 그 안의 <code class="inline">설치하기.bat</code> 을
+  <strong>두 번 클릭</strong>하면 끝입니다. 명령어를 직접 입력하실 필요가 없습니다.
+</p>
+
+<div style="margin:16px 0">
+  <a class="dl" href="hoopa-ez3-install.zip" download>설치 파일 내려받기 (.zip)</a>
+</div>
+
+<ol class="steps">
+  <li>내려받은 zip 파일의 <strong>압축을 풀어주세요.</strong></li>
+  <li>
+    안에 있는 <code class="inline">설치하기.bat</code> 을 <strong>두 번 클릭</strong>합니다.
+    <div class="note">
+      <strong>&ldquo;Windows의 PC 보호&rdquo;</strong> 창이 뜨면
+      <strong>추가 정보</strong> &rsaquo; <strong>실행</strong> 을 눌러주세요.<br>
+      이어서 <strong>관리자 권한</strong> 확인 창이 뜨면 <strong>예</strong> 를 눌러주세요.
+    </div>
+  </li>
+  <li>
+    검은 창에서 설치가 진행됩니다.
+    <div class="warn" style="margin:10px 0 0">
+      <strong>크롬이 자동으로 강제 종료됩니다.</strong>
+      백그라운드에 숨어 있는 것까지 모두 닫으므로,
+      저장하지 않은 작업이 있다면 <strong>먼저 정리해 주세요.</strong>
+    </div>
+  </li>
+  <li>
+    <strong>설정 완료</strong> 메시지가 나오면 <strong>크롬을 다시 켜주세요.</strong>
+    확장 프로그램이 자동으로 설치됩니다.
+    <div class="note">
+      <strong>&ldquo;확장 프로그램 추가&rdquo;</strong> 확인 창이 뜨면 <strong>추가</strong> 를 눌러주세요.
+    </div>
+  </li>
+  <li>
+    <strong>토글 스위치를 켜주세요.</strong> &mdash; 이 단계를 빠뜨리면 작동하지 않습니다.
+
+    <div class="warn" style="margin:10px 0">
+      크롬은 보안상 <strong>새로 설치된 확장을 꺼둔 상태로 추가</strong>합니다.
+      직접 켜주셔야 사용할 수 있습니다.
+    </div>
+
+    <div class="figure">
+      <svg viewBox="0 0 620 240" role="img" aria-label="확장 프로그램 카드 오른쪽 아래의 토글 스위치를 켜는 화면">
+        <!-- 확장 프로그램 카드 -->
+        <rect x="10" y="10" width="600" height="220" rx="14" class="s-panel"/>
+
+        <!-- 아이콘 -->
+        <rect x="42" y="40" width="46" height="46" rx="11" class="tg-icon"/>
+        <text x="52" y="72" class="tg-glyph">후</text>
+
+        <!-- 제목 / 설명 -->
+        <text x="112" y="56" class="s-title">후파의 이지워커3</text>
+        <text x="292" y="56" class="s-dim">5.2.7</text>
+        <text x="112" y="79" class="s-sub">오토워커 스킬 초반 셋팅 도우미</text>
+        <text x="112" y="97" class="s-sub">폴더 생성부터 Claude Code 연결까지</text>
+        <text x="112" y="128" class="tg-cap">ID: kgafgmepnogibajmmeokgbdanjhmagen</text>
+
+        <!-- 하단 버튼 -->
+        <rect x="42" y="168" width="92" height="34" rx="17" class="tg-btn"/>
+        <text x="60" y="190" class="tg-btn-text">세부정보</text>
+        <rect x="148" y="168" width="72" height="34" rx="17" class="tg-btn"/>
+        <text x="170" y="190" class="tg-btn-text">삭제</text>
+
+        <!-- 새로고침 아이콘 -->
+        <path d="M474 178 a10 10 0 1 0 4 -8" class="tg-reload"/>
+        <path d="M478 162 l0 9 l-9 0" class="tg-reload"/>
+
+        <!-- 토글 (켜짐) -->
+        <rect x="510" y="173" width="52" height="26" rx="13" class="tg-on"/>
+        <circle cx="549" cy="186" r="10" class="tg-knob"/>
+
+        <!-- 분홍 강조 -->
+        <ellipse cx="518" cy="186" rx="72" ry="27" class="tg-ring"/>
+
+        <!-- 안내 -->
+        <path d="M470 122 C 520 128, 545 142, 552 156" class="s-arrow" marker-end="url(#ah3)"/>
+        <defs>
+          <marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5"
+                  markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" class="s-arrow-head"/>
+          </marker>
+        </defs>
+        <text x="360" y="118" class="s-callout">여기를 눌러 파란색으로</text>
+      </svg>
+      <div class="figure-cap">
+        카드 <strong>오른쪽 아래</strong>의 스위치를 눌러 <strong>파란색</strong>이 되면 완료입니다.
+      </div>
+    </div>
+  </li>
+</ol>
+
+<div class="warn">
+  자동 설치가 되지 않는 경우도 있습니다. 그럴 때는 배치 파일이 열어준 폴더에서
+  <code class="inline">hoopa-ez3.crx</code> 를 <code class="inline">chrome://extensions</code>
+  화면으로 <strong>끌어다 놓아</strong> 주세요. 나머지 설정은 이미 끝나 있습니다.
+</div>
+
+<h2>Windows 설치 &mdash; 직접 하는 방법</h2>
+
+<p style="color:var(--muted);font-size:14.5px">
+  위 간편 방법이 안 되거나, 직접 확인하며 진행하고 싶으실 때 사용하세요.
+</p>
+
+<div class="warn" style="font-size:15.5px">
+  <strong>시작하기 전에 — 크롬을 완전히 종료해 주세요.</strong><br>
+  크롬이 켜져 있으면 설정이 반영되지 않아 설치가 실패합니다.
+  창을 모두 닫으신 뒤 아래 순서대로 진행해 주세요.
+</div>
+
+<ol class="steps">
+  <li>
+    키보드에서 <code class="inline">Windows 키</code>를 누르고 <strong>powershell</strong> 이라고 입력하세요.
+  </li>
+  <li>
+    검색 결과에 나온 <strong>Windows PowerShell</strong> 을
+    <strong>관리자 권한으로 실행</strong>합니다. 아래 두 가지 방법 중 편한 쪽을 쓰시면 됩니다.
+
+    <div class="figure">
+      <svg viewBox="0 0 720 300" role="img" aria-label="윈도우 검색 결과에서 관리자 권한으로 실행을 선택하는 화면">
+        <!-- 검색 패널 -->
+        <rect x="8" y="8" width="380" height="284" rx="12" class="s-panel"/>
+        <!-- 검색창 -->
+        <rect x="24" y="24" width="348" height="34" rx="17" class="s-search"/>
+        <circle cx="46" cy="41" r="6" class="s-icon-line"/>
+        <line x1="50" y1="45" x2="55" y2="50" class="s-icon-line"/>
+        <text x="66" y="46" class="s-typed">powershell</text>
+        <!-- 최고의 매치 -->
+        <text x="26" y="84" class="s-label">최고의 매치</text>
+        <rect x="24" y="94" width="348" height="52" rx="8" class="s-row-active"/>
+        <rect x="36" y="106" width="28" height="28" rx="5" class="s-ps"/>
+        <text x="43" y="125" class="s-ps-glyph">&gt;_</text>
+        <text x="76" y="116" class="s-title">Windows PowerShell</text>
+        <text x="76" y="133" class="s-sub">시스템</text>
+        <!-- 앱 목록 -->
+        <text x="26" y="172" class="s-label">앱</text>
+        <rect x="36" y="184" width="22" height="22" rx="4" class="s-ps-dim"/>
+        <text x="68" y="200" class="s-dim">Windows PowerShell ISE</text>
+        <rect x="36" y="216" width="22" height="22" rx="4" class="s-ps-dim"/>
+        <text x="68" y="232" class="s-dim">Windows PowerShell (x86)</text>
+
+        <!-- 오른쪽 메뉴 -->
+        <rect x="404" y="60" width="300" height="150" rx="10" class="s-menu"/>
+        <rect x="410" y="66" width="288" height="34" rx="7" class="s-menu-hit"/>
+        <path d="M424 76 l7 -4 l7 4 v6 c0 5 -3 8 -7 10 c-4 -2 -7 -5 -7 -10 z" class="s-shield"/>
+        <text x="448" y="88" class="s-menu-hit-text">관리자 권한으로 실행</text>
+        <text x="448" y="124" class="s-menu-text">파일 위치 열기</text>
+        <text x="448" y="156" class="s-menu-text">시작 화면에 고정</text>
+        <text x="448" y="188" class="s-menu-text">작업 표시줄에 고정</text>
+
+        <!-- 화살표 -->
+        <path d="M636 120 C 660 120, 668 100, 664 90" class="s-arrow" marker-end="url(#ah)"/>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5"
+                  markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" class="s-arrow-head"/>
+          </marker>
+        </defs>
+        <text x="600" y="142" class="s-callout">이것을 클릭</text>
+      </svg>
+      <div class="figure-cap">
+        목록에서 <strong>마우스 오른쪽 버튼</strong>을 누르면 위와 같은 메뉴가 나옵니다.
+      </div>
+    </div>
+
+    <h3 style="margin-top:22px">방법 A — 마우스 오른쪽 버튼</h3>
+    <p style="margin:6px 0 0">
+      <strong>Windows PowerShell</strong> 위에서 마우스 오른쪽 버튼을 누른 뒤
+      <strong>&ldquo;관리자 권한으로 실행&rdquo;</strong>을 선택합니다.
+    </p>
+
+    <h3>방법 B — 오른쪽 패널</h3>
+    <p style="margin:6px 0 0">
+      검색 결과 오른쪽에 설명 패널이 함께 나오는 경우, 거기 있는
+      <strong>&ldquo;관리자로 실행&rdquo;</strong>을 눌러도 똑같습니다.
+    </p>
+
+    <div class="warn">
+      반드시 <strong>관리자 권한</strong>으로 실행해야 합니다. 그냥 <strong>열기</strong>로 실행하면
+      아래 명령이 <strong>&ldquo;액세스가 거부되었습니다&rdquo;</strong> 오류로 실패합니다.
+    </div>
+    <div class="note" style="margin-top:12px">
+      실행하면 <strong>&ldquo;이 앱이 디바이스를 변경할 수 있도록 허용하시겠어요?&rdquo;</strong> 창이 뜹니다.
+      <strong>예</strong>를 눌러주세요. 창 제목에 <strong>관리자</strong> 라고 표시되면 제대로 실행된 것입니다.
+    </div>
+  </li>
+  <li>
+    아래 명령을 <strong>복사</strong>해서 창에 붙여넣고 <code class="inline">Enter</code>를 누르세요.
+    <div class="cmd">
+      <button class="copy" onclick="copyCmd(this)">복사</button>
+      <code id="c1">reg add "HKLM\Software\Policies\Google\Chrome\ExtensionInstallAllowlist" /v "1" /t REG_SZ /d "kgafgmepnogibajmmeokgbdanjhmagen" /f</code>
+    </div>
+    <div class="note" style="margin-top:12px">
+      <strong>복사가 안 되면?</strong> 명령문을 <strong>한 번 클릭</strong>하면 전체가 선택됩니다.
+      그 상태에서 <code class="inline">Ctrl+C</code> 를 누르세요.<br>
+      <strong>붙여넣기</strong>는 PowerShell 창 안에서
+      <strong>마우스 오른쪽 버튼</strong>을 누르면 됩니다. (<code class="inline">Ctrl+V</code> 도 대부분 됩니다)
+    </div>
+  </li>
+  <li>
+    <strong>작업을 완료했습니다</strong> 라는 문구가 나오면 성공입니다.
+  </li>
+  <li>
+    <strong>크롬을 완전히 종료했다가 다시 켜주세요.</strong>
+    <div class="note">
+      창을 모두 닫아도 크롬이 백그라운드에 남아있는 경우가 있습니다.
+      확실히 하시려면 <strong>작업 관리자</strong>에서 종료해 주세요 &mdash;
+      아래 <a href="#trouble"><strong>설치가 안 될 때</strong></a> 항목에 방법이 있습니다.
+    </div>
+  </li>
+  <li>
+    아래 파일을 내려받아 <strong>압축을 풀어주세요.</strong>
+    <div style="margin:12px 0">
+      <a class="dl" href="hoopa-ez3-install.zip" download>확장 프로그램 파일 내려받기 (.zip)</a>
+    </div>
+    <em style="font-size:14px;color:var(--muted)">
+      압축을 풀면 <code class="inline">hoopa-ez3.crx</code> 파일이 나옵니다.
+    </em>
+  </li>
+  <li>
+    크롬 주소창에 <code class="inline">chrome://extensions</code> 를 입력해서 확장 프로그램 페이지를 엽니다.
+  </li>
+  <li>
+    압축을 푼 <code class="inline">hoopa-ez3.crx</code> 파일을
+    <strong>이 페이지 위로 끌어다 놓으세요</strong> (드래그 앤 드롭).
+    <div class="warn">
+      반드시 <code class="inline">chrome://extensions</code> <strong>페이지 위에</strong> 놓아야 합니다.
+      다른 페이지에 놓으면 <strong>&ldquo;패키지가 잘못되었습니다&rdquo;</strong> 오류가 납니다.
+    </div>
+  </li>
+  <li>
+    <strong>&ldquo;확장 프로그램 추가&rdquo;</strong> 를 눌러 설치를 완료합니다.
+  </li>
+</ol>
+
+<div class="note">
+  <strong>여기까지가 처음 한 번만 하시는 작업입니다.</strong>
+  이후 프로그램이 개선되거나 오류가 수정되면 사용자가 아무것도 하지 않아도
+  자동으로 최신 버전이 적용됩니다.
+</div>
+
+<div class="warn">
+  3번 명령을 건너뛰고 파일만 설치하면, 크롬이 보안상 확장 프로그램을
+  <strong>자동으로 꺼버립니다.</strong> 순서대로 진행해 주세요.
+</div>
+
+<h2 id="trouble">설치가 안 될 때</h2>
+<p>
+  명령도 실행하고 파일도 끌어다 놓았는데 확장 프로그램이 나타나지 않는다면,
+  <strong>크롬이 완전히 종료되지 않은 것</strong>이 가장 흔한 원인입니다.
+  창을 모두 닫아도 <strong>백그라운드에 남아 계속 실행되는 경우</strong>가 있습니다.
+</p>
+
+<ol class="steps">
+  <li>
+    키보드에서 <code class="inline">Ctrl</code> + <code class="inline">Shift</code> +
+    <code class="inline">Esc</code> 를 눌러 <strong>작업 관리자</strong>를 엽니다.
+  </li>
+  <li>
+    <strong>프로세스</strong> 탭에서 <strong>Google Chrome</strong> 을 찾습니다.
+    <div class="note">
+      이름 옆에 <strong>(18)</strong> 처럼 숫자가 붙어 있으면 그만큼의 크롬이
+      아직 실행 중이라는 뜻입니다.
+    </div>
+  </li>
+  <li>
+    <strong>Google Chrome</strong> 위에서 <strong>마우스 오른쪽 버튼</strong>을 누르고
+    <strong>&ldquo;작업 끝내기&rdquo;</strong> 를 선택합니다.
+
+    <div class="figure">
+      <svg viewBox="0 0 720 290" role="img" aria-label="작업 관리자에서 Google Chrome을 오른쪽 클릭해 작업 끝내기를 선택하는 화면">
+        <!-- 창 -->
+        <rect x="8" y="8" width="440" height="274" rx="10" class="s-panel"/>
+        <text x="26" y="34" class="s-label">작업 관리자 · 프로세스</text>
+        <!-- 헤더 -->
+        <line x1="20" y1="46" x2="436" y2="46" class="tm-line"/>
+        <text x="26" y="62" class="s-label">이름</text>
+        <text x="300" y="62" class="s-label">CPU</text>
+        <text x="370" y="62" class="s-label">메모리</text>
+        <line x1="20" y1="72" x2="436" y2="72" class="tm-line"/>
+        <!-- 행들 -->
+        <text x="40" y="96" class="s-dim">Claude (13)</text>
+        <text x="300" y="96" class="s-dim">0.1%</text>
+        <text x="370" y="96" class="s-dim">892MB</text>
+
+        <rect x="20" y="108" width="416" height="30" rx="6" class="s-row-active"/>
+        <text x="40" y="128" class="s-title">Google Chrome (18)</text>
+        <text x="300" y="128" class="s-dim">0.4%</text>
+        <text x="370" y="128" class="s-dim">750MB</text>
+
+        <text x="40" y="164" class="s-dim">KakaoTalk (10)</text>
+        <text x="300" y="164" class="s-dim">0%</text>
+        <text x="370" y="164" class="s-dim">547MB</text>
+        <text x="40" y="192" class="s-dim">Microsoft Edge</text>
+        <text x="300" y="192" class="s-dim">0%</text>
+        <text x="370" y="192" class="s-dim">476MB</text>
+        <text x="40" y="220" class="s-dim">Windows 탐색기</text>
+        <text x="300" y="220" class="s-dim">0.1%</text>
+        <text x="370" y="220" class="s-dim">228MB</text>
+
+        <text x="26" y="262" class="tm-hint">이름 옆 숫자 = 실행 중인 크롬 개수</text>
+
+        <!-- 오른쪽 클릭 메뉴 -->
+        <rect x="466" y="96" width="238" height="150" rx="9" class="s-menu"/>
+        <text x="486" y="120" class="s-menu-text">확장(P)</text>
+        <rect x="472" y="132" width="226" height="32" rx="7" class="s-menu-hit"/>
+        <text x="486" y="153" class="s-menu-hit-text">작업 끝내기(E)</text>
+        <text x="486" y="188" class="s-menu-text">리소스 값(V)</text>
+        <text x="486" y="220" class="s-menu-text">피드백 제공(B)</text>
+
+        <!-- 화살표 -->
+        <path d="M690 190 C 712 186, 716 165, 706 152" class="s-arrow" marker-end="url(#ah2)"/>
+        <defs>
+          <marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5"
+                  markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" class="s-arrow-head"/>
+          </marker>
+        </defs>
+        <text x="612" y="212" class="s-callout">이것을 클릭</text>
+      </svg>
+      <div class="figure-cap">
+        <strong>Google Chrome</strong> 을 오른쪽 클릭하면 위와 같은 메뉴가 나옵니다.
+      </div>
+    </div>
+  </li>
+  <li>
+    목록에서 <strong>Google Chrome 이 완전히 사라졌는지</strong> 확인합니다.
+  </li>
+  <li>
+    <strong>1번(PowerShell 명령)부터 다시 진행</strong>해 주세요.
+  </li>
+</ol>
+
+<div class="warn">
+  작업 끝내기를 하면 <strong>열려 있던 크롬 탭이 모두 닫힙니다.</strong>
+  저장하지 않은 작업이 있다면 먼저 정리해 주세요.
+</div>
+
+<h2>macOS 설치</h2>
+<p>
+  맥에서는 설정 프로파일 파일이 필요합니다. 아래 파일을 내려받아 두 번 클릭한 뒤,
+  <strong>시스템 설정 &rsaquo; 일반 &rsaquo; 장치 관리(프로파일)</strong> 에서 설치를 완료해 주세요.
+</p>
+<p>
+  <a href="hoopa-ez3.mobileconfig" download><strong>설정 프로파일 내려받기 (.mobileconfig)</strong></a>
+</p>
+<p style="font-size:14px;color:var(--muted)">
+  프로파일 설치 후 크롬을 재시작한 다음, Windows 안내의 <strong>6~9번과 동일하게</strong>
+  확장 프로그램 파일(.zip)을 내려받아 <code class="inline">chrome://extensions</code> 페이지에
+  끌어다 놓으시면 됩니다. 이후 업데이트는 자동입니다.
+</p>
+
+<h2>크롬 계정이 여러 개인 경우</h2>
+<div class="note">
+  <strong>3번 명령은 한 번만</strong> 실행하시면 됩니다. 컴퓨터 전체에 적용되기 때문에
+  크롬 계정(프로필)이 몇 개든 다시 하실 필요가 없습니다.
+</div>
+<p>
+  다만 <strong>파일을 끌어다 놓는 설치(6~9번)는 사용하실 프로필마다 한 번씩</strong> 해주셔야 합니다.
+  회사용·개인용을 나눠 쓰시는 경우, 쓰실 프로필로 전환한 뒤 같은 방법으로 설치하시면 됩니다.
+</p>
+<p style="font-size:14px;color:var(--muted)">
+  업데이트는 설치된 모든 프로필에서 각각 자동으로 이루어집니다.
+</p>
+
+<h2>삭제하려면</h2>
+<details>
+  <summary>제거 방법 (클릭해서 펼치기)</summary>
+  <p style="margin-top:12px">
+    <code class="inline">chrome://extensions</code> 에서 <strong>삭제</strong> 버튼으로 지우시면 됩니다.
+  </p>
+  <p style="font-size:14px;color:var(--muted)">
+    설치 허용 설정까지 완전히 되돌리시려면, 관리자 권한 PowerShell에서 아래 명령을 실행한 뒤
+    크롬을 재시작하세요.
+  </p>
+  <div class="cmd">
+    <button class="copy" onclick="copyCmd(this)">복사</button>
+    <code id="c2">reg delete "HKLM\Software\Policies\Google\Chrome\ExtensionInstallAllowlist" /v "1" /f</code>
+  </div>
+</details>
+
+<footer>
+  후파의 이지워커3 &middot;
+  <a href="https://limbj1218-cyber.github.io/hoopa-ez-privacy/">개인정보처리방침</a>
+</footer>
+
+</div>
+
+<script>
+// 클릭 즉시(동기) 복사를 먼저 시도한다.
+// navigator.clipboard 는 비동기라 거부될 경우 사용자 클릭 컨텍스트가 이미 사라져서
+// 그 뒤에 execCommand 를 부르면 함께 실패한다. 그래서 순서를 반대로 둔다.
+function copyCmd(btn){
+  var code = btn.parentElement.querySelector('code');
+  var text = code.innerText;
+
+  if (legacyCopy(text)) { flash(btn, '복사됨'); return; }
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(
+      function(){ flash(btn, '복사됨'); },
+      function(){ manualCopy(btn, code); }
+    );
+  } else {
+    manualCopy(btn, code);
+  }
+}
+
+// 숨긴 textarea 를 이용한 동기 복사 (사용자 클릭 안에서 실행되어야 함)
+function legacyCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '0';
+  ta.style.left = '0';
+  ta.style.width = '1px';
+  ta.style.height = '1px';
+  ta.style.padding = '0';
+  ta.style.border = 'none';
+  ta.style.outline = 'none';
+  ta.style.boxShadow = 'none';
+  ta.style.background = 'transparent';
+  document.body.appendChild(ta);
+  var ok = false;
+  try {
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    ok = document.execCommand('copy');
+  } catch(e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+// 자동 복사가 모두 막힌 경우: 명령문을 통째로 선택해 주고 직접 누르게 안내
+function manualCopy(btn, code){
+  selectNode(code);
+  flash(btn, 'Ctrl+C 누르기', 3200);
+}
+
+function selectNode(node){
+  try {
+    var range = document.createRange();
+    range.selectNodeContents(node);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  } catch(e) {}
+}
+
+function flash(btn, label, ms){
+  if (btn.dataset.busy) return;
+  btn.dataset.busy = '1';
+  var old = btn.dataset.label || btn.textContent;
+  btn.dataset.label = old;
+  btn.textContent = label;
+  btn.classList.add('done');
+  setTimeout(function(){
+    btn.textContent = old;
+    btn.classList.remove('done');
+    delete btn.dataset.busy;
+  }, ms || 1600);
+}
+
+// 명령문을 클릭하면 전체 선택 (직접 Ctrl+C 하고 싶은 경우)
+document.addEventListener('DOMContentLoaded', function(){
+  var blocks = document.querySelectorAll('.cmd code');
+  for (var i = 0; i < blocks.length; i++) {
+    blocks[i].addEventListener('click', function(){ selectNode(this); });
+  }
+});
+</script>
+</body>
+</html>
