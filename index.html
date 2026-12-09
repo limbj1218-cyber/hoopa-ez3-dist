@@ -7,13 +7,13 @@
 <style>
   :root{
     --bg:#faf9ff; --card:#fff; --ink:#1f1a2e; --muted:#6b6382;
-    --line:#e7e2f5; --brand:#7c3aed; --brand-soft:#f3f0ff;
+    --line:#e7e2f5; --brand:#10876b; --brand-soft:#e8f7f1;
     --warn-bg:#fff7ed; --warn-line:#fdba74; --warn-ink:#9a3412;
     --code-bg:#1e1b2e; --code-ink:#e9e4ff;
   }
   @media (prefers-color-scheme: dark){
     :root{ --bg:#141220; --card:#1d1a2b; --ink:#ece9f5; --muted:#a49bbd;
-           --line:#2e2942; --brand:#a78bfa; --brand-soft:#241f38;
+           --line:#2e2942; --brand:#2bbd95; --brand-soft:#17302a;
            --warn-bg:#2b1d10; --warn-line:#a1560f; --warn-ink:#fcd9a8; }
   }
   *{box-sizing:border-box}
@@ -25,7 +25,9 @@
     border-radius:16px;padding:34px 28px;margin-bottom:28px}
   header h1{margin:0 0 8px;font-size:27px;letter-spacing:-.4px}
   header p{margin:0;opacity:.92;font-size:15px}
-  .ver{display:inline-block;margin-top:14px;background:rgba(255,255,255,.2);
+  .manual-link{margin:14px 0 0}
+    .manual-link a{color:#fff;text-decoration:underline;font-weight:600;font-size:14px}
+    .ver{display:inline-block;margin-top:14px;background:rgba(255,255,255,.2);
     padding:3px 12px;border-radius:999px;font-size:13px;font-weight:600}
   h2{font-size:20px;margin:40px 0 14px;padding-top:22px;border-top:1px solid var(--line)}
   h2:first-of-type{border-top:0;padding-top:0;margin-top:8px}
@@ -104,6 +106,7 @@
   <h1>후파의 이지워커3</h1>
   <p>설치 안내 · 한 번만 설정하면 이후 업데이트는 자동입니다</p>
   <span class="ver">현재 버전 1.0.0</span>
+  <p class="manual-link"><a href="manual.html">설치가 끝났다면 → 사용법 보기</a></p>
 </header>
 
 <div class="note">
