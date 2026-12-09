@@ -60,7 +60,8 @@
   /* --- 설치 화면 그림 --- */
   .figure{margin:18px 0 6px;border:1px solid var(--line);border-radius:14px;
     background:var(--card);padding:16px 16px 12px;overflow-x:auto}
-  .figure svg{display:block;width:100%;min-width:560px;height:auto}
+  .figure img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+    .figure svg{display:block;width:100%;min-width:560px;height:auto}
   .figure-cap{margin-top:10px;font-size:13.5px;color:var(--muted);text-align:center}
   .s-panel{fill:var(--card);stroke:var(--line);stroke-width:1.5}
   .s-search{fill:var(--brand-soft);stroke:var(--line);stroke-width:1}
@@ -106,7 +107,7 @@
 <header>
   <h1>후파의 이지워커3</h1>
   <p>사용법 · 오토워커 스킬을 내 컴퓨터에 연결해서 영상 만들기</p>
-  <span class="ver">현재 버전 1.0.1</span>
+  <span class="ver">현재 버전 1.0.2</span>
 </header>
 
 <div class="note">
@@ -183,11 +184,13 @@
   <li><strong>📁 폴더 고르고 만들기</strong> 를 누르고, 바탕화면이나 문서처럼 <strong>찾기 쉬운 곳</strong>을 고릅니다.</li>
 </ol>
 
-<div class="cmd"><code>바탕화면 \ 오토워커
-  ├ 오토워커 시작하기.bat   ← 두 번 클릭할 파일
-  ├ setup.ps1            설치·연결을 맡는 파일
-  ├ 읽어보세요.txt        간단 설명
-  └ ( 스킬이 만든 결과물이 여기 쌓입니다 )</code></div>
+<div class="figure">
+  <img src="images/step1.png" alt="1단계 화면 — 폴더 이름을 적으면 아래에 폴더가 어떻게 생길지 미리보기가 나오고, 폴더 고르고 만들기 버튼이 있다">
+  <div class="figure-cap">
+    이름을 적으면 <strong>아래 미리보기가 바로 바뀝니다.</strong>
+    초록색으로 표시된 <strong>오토워커 시작하기.bat</strong> 이 나중에 두 번 클릭할 파일입니다.
+  </div>
+</div>
 
 <div class="warn">
   고른 폴더 <strong>안에</strong> 새 폴더가 하나 생깁니다. 고른 폴더 자체가 바뀌지는 않습니다.
@@ -200,6 +203,14 @@
   <strong>🔑 발급받고 연결하기</strong> 를 누르면 오토워커에서 연결 문구를 새로 발급받아
   확장이 그대로 이어받습니다. 중간에 <strong>확인 창이 뜨면 「확인」만</strong> 눌러 주세요.
 </p>
+
+<div class="figure">
+  <img src="images/step2-3.png" alt="2단계 스킬 연결하기와 3단계 실행하기 화면">
+  <div class="figure-cap">
+    2단계와 3단계 화면입니다. 1단계를 끝내면 3단계의 안내가
+    <strong>실제 폴더 이름</strong>으로 바뀝니다.
+  </div>
+</div>
 
 <div class="note">
   <strong>왜 새로 발급받나요?</strong><br>
@@ -248,11 +259,19 @@
 
 <div class="cmd"><code>오토워커 스킬 보여줘</code></div>
 
+<div class="figure">
+  <img src="images/step4.png" alt="4단계 화면 — Claude 앱 실행 버튼과 확인용 문구 복사 버튼">
+  <div class="figure-cap">
+    <strong>Claude 앱 실행</strong> 버튼과 확인용 문구 복사 버튼입니다.
+    1단계를 끝내면 2번 줄의 회색 표시가 <strong>실제 폴더 이름</strong>으로 바뀝니다.
+  </div>
+</div>
+
 <h2>다음부터는</h2>
 
 <p>
-  설정은 처음 한 번뿐입니다. 이후에는 폴더의 <strong>오토워커 시작하기.bat</strong> 을 두 번 클릭하거나,
-  Claude 앱에서 그 폴더를 열면 바로 작업을 이어갈 수 있습니다.
+  설정은 처음 한 번뿐입니다. 이후에는 <strong>Claude 앱을 열고 그 폴더를 선택</strong>하면
+  바로 작업을 이어갈 수 있습니다.
 </p>
 
 <h2>문제가 생기면</h2>
