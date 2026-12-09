@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <gupdate xmlns='http://www.google.com/update2/response' protocol='2.0'>
   <app appid='kgafgmepnogibajmmeokgbdanjhmagen'>
-    <updatecheck codebase='https://limbj1218-cyber.github.io/hoopa-ez3-dist/hoopa-ez3.crx' version='1.0.3' />
+    <updatecheck codebase='https://limbj1218-cyber.github.io/hoopa-ez3-dist/hoopa-ez3.crx' version='1.0.4' />
   </app>
 </gupdate>
